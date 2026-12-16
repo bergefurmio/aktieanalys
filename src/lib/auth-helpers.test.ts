@@ -22,5 +22,6 @@ describe("authErrorKey", () => {
     expect(authErrorKey("over_email_send_rate_limit")).toBe("rateLimited");
     expect(authErrorKey(undefined, 429)).toBe("rateLimited");
     expect(authErrorKey("något_annat")).toBe("unknown");
+    expect(authErrorKey(undefined, 0, "AuthRetryableFetchError")).toBe("databaseUnavailable");
   });
 });

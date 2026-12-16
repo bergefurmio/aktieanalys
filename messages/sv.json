@@ -60,6 +60,7 @@
       "rateLimited": "För många försök. Vänta en stund och försök igen.",
       "linkInvalid": "Länken är ogiltig eller har gått ut. Begär en ny.",
       "oauthFailed": "Inloggningen med Google misslyckades. Försök igen.",
+      "databaseUnavailable": "Kan inte nå databasen. Kontrollera att Docker är igång och kör npm run db:start.",
       "unknown": "Något gick fel. Försök igen."
     }
   },

@@ -20,10 +20,13 @@ export type AuthErrorKey =
   | "weakPassword"
   | "invalidEmail"
   | "rateLimited"
+  | "databaseUnavailable"
   | "unknown";
 
 /** Översätter Supabase Auth-felkoder till nycklar i messages/sv.json (auth.errors.*). */
-export function authErrorKey(code: string | undefined, status?: number): AuthErrorKey {
+export function authErrorKey(code: string | undefined, status?: number, name?: string): AuthErrorKey {
+  // Nätverksfel mot Supabase (t.ex. lokal databas som inte är startad).
+  if (name === "AuthRetryableFetchError" || status === 0) return "databaseUnavailable";
   switch (code) {
     case "invalid_credentials":
       return "invalidCredentials";

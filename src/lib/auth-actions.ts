@@ -32,7 +32,7 @@ export async function signIn(_prev: FormState, form: FormData): Promise<FormStat
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: await errorText(authErrorKey(error.code, error.status)), email };
+  if (error) return { error: await errorText(authErrorKey(error.code, error.status, error.name)), email };
   redirect(safeNextPath(form.get("next")));
 }
 
@@ -50,7 +50,7 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
     password,
     options: { emailRedirectTo: `${await siteOrigin()}/auth/confirm?next=/` },
   });
-  if (error) return { error: await errorText(authErrorKey(error.code, error.status)), email };
+  if (error) return { error: await errorText(authErrorKey(error.code, error.status, error.name)), email };
   // Utan krav på e-postbekräftelse returneras en session direkt.
   if (data.session) redirect("/");
   const t = await getTranslations("auth.signUp");
@@ -76,7 +76,7 @@ export async function requestPasswordReset(_prev: FormState, form: FormData): Pr
     redirectTo: `${await siteOrigin()}/auth/confirm?next=/nytt-losenord`,
   });
   // Avslöja inte om kontot finns; visa bara fel vid hastighetsbegränsning.
-  if (error && authErrorKey(error.code, error.status) === "rateLimited") {
+  if (error && authErrorKey(error.code, error.status, error.name) === "rateLimited") {
     return { error: await errorText("rateLimited"), email };
   }
   const t = await getTranslations("auth.forgot");
@@ -90,7 +90,7 @@ export async function updatePassword(_prev: FormState, form: FormData): Promise<
   if (password !== repeat) return { error: await errorText("passwordMismatch") };
   const supabase = await createClient();
   const { error } = await supabase.auth.updateUser({ password });
-  if (error) return { error: await errorText(authErrorKey(error.code, error.status)) };
+  if (error) return { error: await errorText(authErrorKey(error.code, error.status, error.name)) };
   const t = await getTranslations("auth.reset");
   return { message: t("done") };
 }

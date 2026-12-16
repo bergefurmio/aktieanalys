@@ -20,6 +20,8 @@ export function isPublicPath(pathname: string): boolean {
  * oinloggade användare till inloggningssidan.
  */
 export async function updateSession(request: NextRequest) {
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return setupErrorPage();
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -67,4 +69,23 @@ export async function updateSession(request: NextRequest) {
 function copyCookies(from: NextResponse, to: NextResponse) {
   from.cookies.getAll().forEach((c) => to.cookies.set(c));
   return to;
+}
+
+/**
+ * Visas när .env.local saknas (vanligt första gången). Texten står här och
+ * inte i messages/sv.json eftersom next-intl inte är laddat i proxy.ts.
+ */
+function setupErrorPage() {
+  const html = `<!doctype html><html lang="sv"><meta charset="utf-8"><title>Inställningar saknas</title>
+<body style="font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;line-height:1.5">
+<h1 style="font-size:20px">Appen saknar sina inställningar</h1>
+<p>Filen <code>.env.local</code> finns inte eller saknar adressen och nyckeln till databasen.</p>
+<ol>
+<li>Starta Docker Desktop.</li>
+<li>Kör <code>npm run db:start</code> i projektmappen.</li>
+<li>Kör <code>npm run setup:env</code>.</li>
+<li>Stoppa <code>npm run dev</code> (Ctrl+C), starta den igen och ladda om sidan.</li>
+</ol>
+</body></html>`;
+  return new NextResponse(html, { status: 503, headers: { "content-type": "text/html; charset=utf-8" } });
 }
