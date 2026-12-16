@@ -1,0 +1,169 @@
+{
+  "app": {
+    "name": "Aktieanalys",
+    "tagline": "Fundamental analys av bolag på Nasdaq Stockholm, Euronext Paris, Xetra, NYSE och Nasdaq"
+  },
+  "nav": {
+    "home": "Start",
+    "search": "Sök bolag",
+    "watchlists": "Bevakningslistor",
+    "screener": "Screener",
+    "signOut": "Logga ut",
+    "account": "Konto"
+  },
+  "theme": {
+    "toggle": "Byt färgtema",
+    "light": "Ljust läge",
+    "dark": "Mörkt läge"
+  },
+  "auth": {
+    "email": "E-post",
+    "password": "Lösenord",
+    "passwordRepeat": "Upprepa lösenord",
+    "newPassword": "Nytt lösenord",
+    "signIn": {
+      "title": "Logga in",
+      "submit": "Logga in",
+      "noAccount": "Inget konto?",
+      "createAccount": "Skapa konto",
+      "forgot": "Glömt lösenordet?"
+    },
+    "signUp": {
+      "title": "Skapa konto",
+      "submit": "Skapa konto",
+      "haveAccount": "Har du redan ett konto?",
+      "signIn": "Logga in",
+      "checkEmail": "Vi har skickat ett bekräftelsemejl till {email}. Klicka på länken i mejlet för att aktivera kontot.",
+      "passwordHint": "Minst {min} tecken."
+    },
+    "forgot": {
+      "title": "Återställ lösenord",
+      "intro": "Ange din e-postadress så skickar vi en länk för att välja ett nytt lösenord.",
+      "submit": "Skicka länk",
+      "sent": "Om det finns ett konto för {email} har vi skickat en länk dit.",
+      "back": "Tillbaka till inloggning"
+    },
+    "reset": {
+      "title": "Välj nytt lösenord",
+      "submit": "Spara lösenord",
+      "done": "Lösenordet är bytt."
+    },
+    "or": "eller",
+    "google": "Fortsätt med Google",
+    "errors": {
+      "invalidCredentials": "Fel e-post eller lösenord.",
+      "emailNotConfirmed": "E-postadressen är inte bekräftad än. Kolla din inkorg.",
+      "userExists": "Det finns redan ett konto med den e-postadressen.",
+      "weakPassword": "Lösenordet är för svagt. Använd minst {min} tecken.",
+      "passwordMismatch": "Lösenorden matchar inte.",
+      "invalidEmail": "Ange en giltig e-postadress.",
+      "rateLimited": "För många försök. Vänta en stund och försök igen.",
+      "linkInvalid": "Länken är ogiltig eller har gått ut. Begär en ny.",
+      "oauthFailed": "Inloggningen med Google misslyckades. Försök igen.",
+      "unknown": "Något gick fel. Försök igen."
+    }
+  },
+  "home": {
+    "title": "Välkommen",
+    "signedInAs": "Inloggad som {email}",
+    "comingSoon": "Bolagssidor, sök, bevakningslistor och screener byggs i kommande etapper.",
+    "dataSource": "Datakälla",
+    "dataStatus": "Datastatus",
+    "companies": "Bolag i databasen",
+    "lastUpdate": "Senaste uppdatering",
+    "providerCallsToday": "Anrop mot datakällan i dag",
+    "yourQuota": "Din kvot",
+    "quotaValue": "{used} av {limit} anrop i dag"
+  },
+  "source": {
+    "label": "Källa: {source}",
+    "updated": "Uppdaterad {date}",
+    "never": "aldrig"
+  },
+  "errors": {
+    "rateLimited": "Du har gjort för många datahämtningar. Försök igen efter {time}.",
+    "generic": "Något gick fel.",
+    "notFound": "Sidan finns inte."
+  },
+  "statements": {
+    "income": "Resultaträkning",
+    "balance": "Balansräkning",
+    "cashflow": "Kassaflödesanalys"
+  },
+  "accountingStandard": {
+    "IFRS": "IFRS",
+    "US_GAAP": "US GAAP",
+    "OTHER": "Annan standard",
+    "UNKNOWN": "Okänd standard",
+    "inferred": "härledd från land"
+  },
+  "lineItems": {
+    "revenue": "Nettoomsättning",
+    "costOfRevenue": "Kostnad sålda varor",
+    "grossProfit": "Bruttoresultat",
+    "sellingGeneralAdmin": "Försäljnings- och administrationskostnader",
+    "researchDevelopment": "Forskning och utveckling",
+    "otherOperatingExpenses": "Övriga rörelsekostnader",
+    "depreciationAmortization": "Av- och nedskrivningar",
+    "ebitda": "EBITDA",
+    "ebit": "Rörelseresultat (EBIT)",
+    "interestIncome": "Ränteintäkter",
+    "interestExpense": "Räntekostnader",
+    "pretaxIncome": "Resultat före skatt",
+    "incomeTax": "Skatt",
+    "netIncome": "Årets resultat",
+    "netIncomeToParent": "Resultat hänförligt till moderbolagets aktieägare",
+    "minorityInterestIncome": "Resultat hänförligt till minoritetsintressen",
+    "epsBasic": "Vinst per aktie",
+    "epsDiluted": "Vinst per aktie efter utspädning",
+    "sharesBasic": "Antal aktier (vägt genomsnitt)",
+    "sharesDiluted": "Antal aktier efter utspädning (vägt genomsnitt)",
+    "cashAndEquivalents": "Likvida medel",
+    "shortTermInvestments": "Kortfristiga placeringar",
+    "cashAndShortTermInvestments": "Kassa och kortfristiga placeringar",
+    "receivables": "Kundfordringar",
+    "inventory": "Varulager",
+    "otherCurrentAssets": "Övriga omsättningstillgångar",
+    "totalCurrentAssets": "Summa omsättningstillgångar",
+    "propertyPlantEquipment": "Materiella anläggningstillgångar",
+    "goodwill": "Goodwill",
+    "intangibleAssets": "Övriga immateriella tillgångar",
+    "longTermInvestments": "Långfristiga placeringar",
+    "otherNonCurrentAssets": "Övriga anläggningstillgångar",
+    "totalNonCurrentAssets": "Summa anläggningstillgångar",
+    "totalAssets": "Summa tillgångar",
+    "accountsPayable": "Leverantörsskulder",
+    "shortTermDebt": "Kortfristiga räntebärande skulder",
+    "currentLeaseLiabilities": "Kortfristiga leasingskulder",
+    "otherCurrentLiabilities": "Övriga kortfristiga skulder",
+    "totalCurrentLiabilities": "Summa kortfristiga skulder",
+    "longTermDebt": "Långfristiga räntebärande skulder",
+    "nonCurrentLeaseLiabilities": "Långfristiga leasingskulder",
+    "leaseLiabilities": "Leasingskulder",
+    "otherNonCurrentLiabilities": "Övriga långfristiga skulder",
+    "totalNonCurrentLiabilities": "Summa långfristiga skulder",
+    "totalLiabilities": "Summa skulder",
+    "equityToParent": "Eget kapital hänförligt till moderbolagets aktieägare",
+    "minorityInterest": "Minoritetsintressen",
+    "totalEquity": "Summa eget kapital",
+    "preferredEquity": "Preferensaktier",
+    "sharesOutstanding": "Utestående aktier",
+    "stockBasedCompensation": "Aktierelaterade ersättningar",
+    "changeInWorkingCapital": "Förändring av rörelsekapital",
+    "operatingCashFlow": "Kassaflöde från den löpande verksamheten",
+    "capexPpe": "Investeringar i materiella anläggningstillgångar",
+    "capexIntangibles": "Investeringar i immateriella anläggningstillgångar",
+    "capitalExpenditure": "Investeringar i anläggningstillgångar",
+    "acquisitions": "Förvärv av rörelser",
+    "investingCashFlow": "Kassaflöde från investeringsverksamheten",
+    "debtIssued": "Upptagna lån",
+    "debtRepaid": "Amortering av lån",
+    "netDebtIssuance": "Nettoupplåning",
+    "leasePrincipalPayments": "Amortering av leasingskulder",
+    "dividendsPaid": "Utbetald utdelning",
+    "shareRepurchases": "Återköp av aktier",
+    "shareIssuance": "Nyemission",
+    "financingCashFlow": "Kassaflöde från finansieringsverksamheten",
+    "netChangeInCash": "Periodens kassaflöde"
+  }
+}

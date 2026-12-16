@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aktieanalys
 
-## Getting Started
+Webbapp för fundamental aktieanalys av bolag på Nasdaq Stockholm, Euronext Paris, Xetra, NYSE och Nasdaq. Gränssnittet är på svenska. Mål, konventioner och definitioner av nyckeltal finns i [CLAUDE.md](CLAUDE.md).
 
-First, run the development server:
+## Kom igång lokalt
+
+Krav: Node 22+ och Docker (för lokal Supabase).
+
+```bash
+npm install
+```
+
+```bash
+npm run db:start
+```
+
+`db:start` startar Supabase i Docker och kör migreringarna. Hämta sedan nycklarna:
+
+```bash
+npx supabase status -o env
+```
+
+Kopiera `.env.example` till `.env.local` och fyll i `NEXT_PUBLIC_SUPABASE_URL` (API_URL), `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (PUBLISHABLE_KEY), `SUPABASE_SECRET_KEY` (SECRET_KEY) och din API-nyckel för datakällan (`EODHD_API_KEY` eller `FMP_API_KEY`).
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Öppna http://localhost:3000. Lokalt krävs ingen e-postbekräftelse; mejl som skickas (t.ex. lösenordsåterställning) syns i Mailpit på http://127.0.0.1:54324.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Testa etapp 1
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Skapa två konton på `/registrera`, logga ut och in igen. Försök med fel lösenord.
+2. Besök `/` eller `/bolag/XSTO/ATCO-A` utloggad: du ska skickas till inloggningen.
+3. Glömt lösenord: begär en länk, öppna mejlet i Mailpit, välj nytt lösenord.
+4. Växla ljust/mörkt läge med knappen uppe till höger.
+5. Kör testerna:
 
-## Learn More
+```bash
+npm test
+```
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run test:integration
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+6. Verifiera datakällan (kräver API-nyckel i `.env.local`):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run verify:provider
+```
 
-## Deploy on Vercel
+Rapporten hamnar i `docs/datakalla-verifiering-<källa>.md`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Google-inloggning
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client ID, typ "Web application".
+2. Authorized redirect URI:
+   - Lokalt: `http://127.0.0.1:54321/auth/v1/callback`
+   - Produktion: `https://<projekt-ref>.supabase.co/auth/v1/callback`
+3. Lokalt: lägg klient-id och hemlighet i miljön innan `npm run db:start`:
+   `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` och `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` (läses av `supabase/config.jsonc`).
+4. Produktion: Supabase Dashboard → Authentication → Providers → Google, fyll i samma värden.
+
+## Supabase i molnet
+
+1. Skapa ett projekt på supabase.com (region t.ex. eu-north-1 Stockholm).
+2. Koppla och kör migreringarna:
+
+```bash
+npx supabase link --project-ref <projekt-ref>
+```
+
+```bash
+npx supabase db push
+```
+
+3. Authentication → URL Configuration: sätt Site URL till appens adress och lägg till `<adress>/auth/callback` och `<adress>/auth/confirm` som Redirect URLs.
+4. Authentication → Providers → Email: slå på "Confirm email" och sätt minsta lösenordslängd till 8.
+5. Lägg nycklarna (Project Settings → API Keys) i Vercels miljövariabler.
