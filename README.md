@@ -14,13 +14,13 @@ npm install
 npm run db:start
 ```
 
-`db:start` startar Supabase i Docker och kör migreringarna. Hämta sedan nycklarna:
+`db:start` startar Supabase i Docker och kör migreringarna (första gången tar det några minuter). Skapa sedan `.env.local` automatiskt:
 
 ```bash
-npx supabase status -o env
+npm run setup:env
 ```
 
-Kopiera `.env.example` till `.env.local` och fyll i `NEXT_PUBLIC_SUPABASE_URL` (API_URL), `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (PUBLISHABLE_KEY), `SUPABASE_SECRET_KEY` (SECRET_KEY) och din API-nyckel för datakällan (`EODHD_API_KEY` eller `FMP_API_KEY`).
+Vill du verifiera datakällan: öppna `.env.local` och fyll i `EODHD_API_KEY` (eller `FMP_API_KEY`).
 
 ```bash
 npm run dev
